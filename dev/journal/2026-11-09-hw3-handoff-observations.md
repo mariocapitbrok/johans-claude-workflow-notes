@@ -1,6 +1,6 @@
-# 2026-11-09: HW #3 — Handoff observations so far
+# 2026-11-09: HW #3 — Handoff observations
 
-Session 4 homework item 3: end one session, start another, observe how context flows. These are the observations collected while doing HW #1 and #2. To be completed after the five sessions.
+Session 4 homework item 3: end one session, start another, observe how context flows. Collected across the morning session, the HW #2 timing runs and the five HW #1 sessions.
 
 Repo: `claude-training`.
 
@@ -49,8 +49,33 @@ No double quotes inside the message, so the argument parsing can't break.
 
 Run A's `/EndSession` overwrote the morning summary because filenames had no time. Fixed (`-HHMM`) and restored from git. Details in the HW #2 log.
 
+## 5. Sessions B to 5: what carried over
+
+| Handoff | What `/StartSession` received | Result |
+| --- | --- | --- |
+| B → 2 | `currentTask` = PRD review of the named file | ✅ Picked the PRD without asking |
+| 2 → 3 | Hotfix task, `/PRDFeasibility` in `blocked` with its reason, PRD-owner item in `inProgress` | ✅ Everything kept, including the deliberate skip |
+| 3 → 4 | #5 with items 3 and 7 by name, CI blocker | ✅ Recommended #5 from the handoff |
+| 4 → 5 | Remaining #5 items | ✅ Recommended item 5 without being told |
+
+The PRD-owner item survived four handoffs.
+
+## 6. What went wrong, and what fixed it
+
+- **A vague message became a confident wrong task** (section 2). Fix: name the exact next command and file.
+- **`/EndSession` checked the message against reality.** In session 3 I ended before doing part of the work the message claimed. It recorded "Unverified at end: … none of that was on PR #6" instead of copying the claim. The handoff validates, it doesn't just transcribe.
+- **Guessed durations got stored as facts** ("16 min", "17 min"). Fix: the clock rule in the commands. Times come from `date` or git, and every duration names its source.
+- **Numbers without names drifted.** One session labelled review "item 3" as the wrong item. Carrying names next to numbers ("item 3 (typed status map)") made the mistake detectable, and it was fixed before merging.
+- **An open action surfaced in every session but was never done.** "Issue #5 is unassigned" appeared at the start of sessions 4 and 5. The handoff can remind you, but only a person acts on it.
+
+## 7. Message template that worked
+
+**What was done** (with measured numbers) → **where the work lives** (branch, PR, pushed or not) → **decisions** → **what was deliberately not done, and why** → **where each review finding went** → **lesson** → **next session** (exact command and target) → "compute durations from date and git".
+
+## Result
+
+The handoff works when the message is specific. Without the clock rule it carries guesses as facts, but `/EndSession` checks the message against the repository.
+
 ## Next
 
-- End session B with the message above and check `currentTask`.
-- After each of the five sessions, note what `/StartSession` carried over and what it missed.
 - HW #5: post one handoff note to a teammate (`gh` issue comment or Slack).
