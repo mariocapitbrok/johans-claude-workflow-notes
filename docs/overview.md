@@ -87,4 +87,8 @@ claude-training, and any other project that installs the plugin
 
 ## Documents in this repo
 
+- [how-to-install.md](how-to-install.md): installing the framework in a new or existing project, configuring it and keeping it up to date.
+- [cheatsheet.md](cheatsheet.md): a printable summary of the daily loop, all commands, key files and Claude Code keys.
+- [framework-workflows.md](framework-workflows.md): the eight workflows, their commands, and the objectives each one serves.
+- [claude-workflow-objectives-and-limits.md](claude-workflow-objectives-and-limits.md): what the framework is built to solve and where it falls short.
 - [switch-to-johans-claude-training.md](switch-to-johans-claude-training.md): moving the plugin, marketplace and workflow off `ai-builder-org` onto the Johans Claude Training repos (2026-11-03), and what other projects need to do.
