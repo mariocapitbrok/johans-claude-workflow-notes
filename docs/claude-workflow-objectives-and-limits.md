@@ -16,8 +16,8 @@ This is the main problem the workflow addresses. `/EndSession` writes the sessio
 | --- | --- |
 | `docs/planning/session-state.json` | Machine-readable handoff: current task, work in progress, blockers, decisions with their rationale, notes |
 | `docs/planning/CURRENT-STATE.md` | Project status a person can read |
-| `docs/planning/session-plan-YYYY-MM-DD.md` | Plan for the day, written by `/StartSession` and deleted by `/EndSession` |
-| `docs/planning/session-summary-YYYY-MM-DD.md` | Summary of the session, written by `/EndSession` |
+| `docs/planning/session-plan-YYYY-MM-DD-HHMM.md` | Plan for the day, written by `/StartSession` and deleted by `/EndSession` |
+| `docs/planning/session-summary-YYYY-MM-DD-HHMM.md` | Summary of the session, written by `/EndSession` |
 
 Decisions are stored with their rationale, so later sessions build on them and don't reopen them by accident.
 

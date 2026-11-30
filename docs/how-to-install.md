@@ -133,7 +133,7 @@ Start a new Claude Code conversation so the new `CLAUDE.md` and commands are loa
 /StartSession
 ```
 
-You should see a "Session Started" summary showing the branch, the active issues (or "Task management: offline") and a recommended first task. The command also creates `docs/planning/session-state.json` and `docs/planning/session-plan-YYYY-MM-DD.md`.
+You should see a "Session Started" summary showing the branch, the active issues (or "Task management: offline") and a recommended first task. The command also creates `docs/planning/session-state.json` and `docs/planning/session-plan-YYYY-MM-DD-HHMM.md`.
 
 Close the session to complete the cycle:
 
@@ -184,7 +184,7 @@ Use `--list-variants` to see the variants, and `scripts/sync-workflow.py` (with 
 | `/claude-workflow:setup` isn't recognized | The plugin isn't installed or enabled. Repeat Step 1 and restart Claude Code |
 | Setup can't clone the workflow repo | Check the network and `gh auth status`. The repos may be private |
 | The new commands don't show up | Start a new Claude Code conversation in the project root |
-| `/StartSession` says "Task management: offline" | No tracker is configured. Run `/SetupProjectMeta` |
+| `/StartSession` says "Task management: offline" | The `gh issue list` query failed: `gh` not signed in, no network, or no repo configured. Check `gh auth status`; `/SetupProjectMeta` fixes only the last |
 | The GitHub Project sync fails | Run `gh auth refresh -s project` |
 | The CI reviews fail on pull requests | Add the `ANTHROPIC_API_KEY` repo secret |
 | A plugin ID mentions `ai-builder-org` | It's the old plugin. See [switch-to-johans-claude-training.md](switch-to-johans-claude-training.md) |
